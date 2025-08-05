@@ -1,11 +1,10 @@
-const express = require("express");
-const dotenv = require("dotenv");
-const mongoose = require("mongoose");
-const cors = require("cors");
-const cookieParser = require("cookie-parser");
-
-const authRoutes = require("./routes/authRoutes.js");
-const itineraryRoutes = require("./routes/itineraryRoutes.js");
+import express from "express";
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+import cors from "cors";
+import cookieParser from "cookie-parser";  
+import authRoutes from "./routes/authRoutes.js";
+import itineraryRoutes from "./routes/itineraryRoutes.js";
 
 dotenv.config();
 const app = express();
