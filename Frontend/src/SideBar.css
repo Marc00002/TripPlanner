@@ -1,0 +1,102 @@
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 100vh;
+  background: rgba(34, 85, 64, 0.9); /* glassy green */
+  backdrop-filter: blur(12px);
+  box-shadow: 3px 0 15px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  padding-top: 70px;
+  transition: width 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  z-index: 9999;
+
+}
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+.toggle-btn {
+  position: absolute;
+  top: 25%;           /* ✅ Center vertically */
+  right: -15px;       /* ✅ Keeps it slightly outside the sidebar */
+  background: #225540;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease;
+}
+
+.toggle-btn:hover {
+  background: #1b4433;
+}
+
+/* Profile Section */
+.profile-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  background: #fff;
+  color: #225540;
+  font-weight: bold;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Menu */
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  padding: 14px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  transition: background 0.3s ease, padding-left 0.3s ease;
+}
+
+.sidebar-menu li:hover {
+  background: rgba(255, 255, 255, 0.1);
+  padding-left: 25px;
+}
+
+.sidebar-menu li svg {
+  margin-right: 12px;
+  font-size: 18px;
+}
+
+.logout-btn {
+  margin-top: 20px;
+  color: #ffdddd;
+}
+
+.logout-btn:hover {
+  background: rgba(255, 50, 50, 0.2);
+}

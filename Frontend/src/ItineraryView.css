@@ -1,0 +1,192 @@
+.itinerary-view-page {
+  display: flex;
+  background: #f7fbfa;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+.itinerary-view-container {
+  flex: 1;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 30px;
+}
+
+.view-header {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.view-header h1 {
+  font-size: 2rem;
+  color: #2c8f7b;
+  margin-bottom: 8px;
+}
+
+.trip-dates {
+  font-size: 1rem;
+  color: #777;
+}
+
+.header-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.day-card {
+  background: #ffffff;
+  padding: 18px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.day-title {
+  font-size: 1.3rem;
+  color: #2c8f7b;
+  margin-bottom: 12px;
+}
+
+.stop-card {
+  display: flex;
+  gap: 12px;
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.stop-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.stop-info h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.stop-note {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #555;
+  background: #eefaf8;
+  padding: 5px 10px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.map-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.08);
+  margin-top: 30px;
+}
+
+.map-title {
+  font-size: 1.3rem;
+  color: #2c8f7b;
+  margin-bottom: 10px;
+}
+
+
+/* 🎯 Title Styling */
+.view-header h1 {
+  font-size: 2.5rem;
+  color: #2c8f7b;
+  margin-bottom: 5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.trip-dates {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+/* 📆 Day Headers */
+.day-title {
+  font-size: 1.5rem;
+  color: #2c8f7b;
+  margin-bottom: 15px;
+  font-weight: 600;
+  border-bottom: 2px solid #eaf5f3;
+  padding-bottom: 6px;
+}
+
+
+
+.view-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ✅ BUTTON CONTAINER */
+/* ✅ BUTTON ROW FIX */
+/* ✅ FORCE BUTTON ALIGNMENT */
+.button-row {
+  display: flex !important;       /* ✅ Force flex layout */
+  flex-direction: row !important; /* ✅ Horizontal layout */
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 16px;                      /* ✅ Space between buttons */
+  margin-top: 12px;
+}
+
+
+/* ✅ UNIFIED BUTTON STYLING */
+.edit-btn, .back-btn {
+  padding: 10px 20px;
+  min-width: 120px;      /* ✅ Same minimum width for both */
+  height: 42px;
+  font-size: 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+
+/* ✅ EDIT BUTTON */
+.edit-btn {
+  background: #ffc107;
+  color: #333;
+}
+.edit-btn:hover {
+  background: #e0a800;
+  transform: translateY(-2px);
+}
+
+/* ✅ BACK BUTTON */
+.back-btn {
+  background: #2c8f7b;
+  color: white;
+}
+.back-btn:hover {
+  background: #246f61;
+  transform: translateY(-2px);
+}
+
+
+
+.button-row button {
+  display: inline-flex;       /* ✅ makes sure the icon/text are aligned */
+  align-items: center;        /* ✅ vertical center */
+  justify-content: center;    /* ✅ horizontal center */
+  margin: 0;                  /* ✅ removes any stray margins */
+  line-height: 1;             /* ✅ keeps height consistent */
+}

@@ -1,0 +1,113 @@
+/* Full-page background */
+.auth-container {
+  background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header styles */
+.header {
+  background: linear-gradient(to right, #1a3c34, #2c8f7b);
+  color: white;
+}
+.header-logo {
+  width: 50px;
+  margin-right: 10px;
+}
+.header-title {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 700;
+}
+.nav-link {
+  color: white;
+  margin-right: 20px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Card styles */
+.auth-card {
+  width: 420px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.8s ease-in-out;
+}
+.card-logo {
+  width: 120px;
+  margin-bottom: 5px;
+}
+.divider {
+  width: 50px;
+  height: 3px;
+  background-color: #34a853;
+  margin: 6px auto 10px auto;
+  border-radius: 2px;
+}
+.card-title {
+  font-family: 'Segoe UI', sans-serif;
+}
+.card-subtitle {
+  font-size: 14px;
+}
+
+/* Buttons */
+.google-btn {
+  background-color: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+}
+.google-btn:hover {
+  background-color: #f5f5f5;
+}
+.google-logo {
+  width: 20px;
+  margin-right: 8px;
+}
+.login-btn {
+  background-color: #34a853;
+  color: white;
+  transition: 0.3s ease;
+}
+.login-btn:hover {
+  background-color: #2c8f7b;
+}
+.toggle-btn {
+  text-decoration: none;
+  color: #2c8f7b;
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(to right, #1a3c34, #2c8f7b);
+  color: white;
+}
+.footer-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.footer-link {
+  color: #cde5df;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.toggle-link-green {
+  color: #10b981 !important;      /* Bootstrap green */
+  text-decoration: none !important;
+  font-weight: 600;
+}
+.toggle-link-green:hover,
+.toggle-link-green:focus {
+  color: #059669 !important;      /* Slightly darker green on hover */
+  text-decoration: none !important;
+}

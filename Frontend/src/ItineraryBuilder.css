@@ -1,0 +1,552 @@
+.itinerary-builder-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.builder-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2c8f7b;
+  margin-bottom: 10px;
+}
+
+.builder-subtitle {
+  text-align: center;
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.builder-layout {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  gap: 30px;
+}
+
+/* ✅ Left: form & stops */
+.builder-left {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.itinerary-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.itinerary-form input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ✅ Selected stops list */
+.selected-stops {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.selected-stops li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.stop-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.remove-stop-btn {
+  margin-left: auto;
+  background: #ff4d4f;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.remove-stop-btn:hover {
+  background: #d9363e;
+}
+
+/* ✅ Save button */
+.save-btn {
+  margin-top: 20px;
+  background: #2c8f7b;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.save-btn:hover {
+  background: #246f61;
+}
+
+/* ✅ Right: attractions */
+.builder-right {
+  padding: 10px;
+}
+
+.attractions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.attraction-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.attraction-card:hover {
+  transform: translateY(-4px);
+}
+
+.attraction-img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.add-btn {
+  background: #1890ff;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #1479d2;
+}
+
+/* 🔍 Search bar */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.search-btn {
+  background: #2c8f7b;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.search-btn:hover {
+  background: #246f61;
+}
+
+/* 🏷 Drag-and-drop stops */
+.selected-stops li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.05);
+  cursor: grab;
+}
+.selected-stops li:active {
+  cursor: grabbing;
+}
+
+/* 🌤 WEATHER WIDGET */
+.weather-widget {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(to right, #2c8f7b, #4fb08a);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 20px;
+  max-width: 350px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.weather-widget img {
+  width: 50px;
+  height: 50px;
+  filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* 📝 NOTES FOR EACH STOP */
+.stop-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.note-input {
+  width: 100%;
+  min-height: 50px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  background: #f9f9f9;
+  resize: vertical;
+  transition: all 0.3s ease;
+}
+
+.note-input:focus {
+  outline: none;
+  border-color: #2c8f7b;
+  background: #ffffff;
+  box-shadow: 0px 2px 8px rgba(44, 143, 123, 0.2);
+}
+
+/* 🌍 MAP SECTION */
+.map-section {
+  margin-top: 25px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease;
+}
+
+.map-section:hover {
+  transform: scale(1.01);
+}
+
+/* 🗺 Leaflet default fix for React */
+.leaflet-container {
+  width: 100% !important;
+  height: 300px !important;
+  border-radius: 12px;
+}
+
+/* 📍 SELECTED STOPS LIST */
+.selected-stops li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.05);
+  cursor: grab;
+  transition: transform 0.2s ease;
+}
+
+.selected-stops li:hover {
+  transform: translateY(-2px);
+}
+
+/* ✅ Thumb images for stops */
+.stop-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ❌ Remove stop button */
+.remove-stop-btn {
+  background: transparent;
+  color: #ff4d4d;
+  border: none;
+  font-size: 1.2rem;
+  margin-left: 8px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.remove-stop-btn:hover {
+  color: #d60000;
+}
+
+/* 🌤 Weather Widget Styling */
+.weather-widget {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: #f0f9f7;
+  padding: 15px;
+  margin: 20px auto;
+  width: 300px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.weather-widget img {
+  width: 60px;
+  height: 60px;
+}
+
+.weather-widget p {
+  font-size: 1rem;
+  color: #2c8f7b;
+  font-weight: 600;
+  margin: 0;
+}
+
+.weather-widget strong {
+  font-size: 1.2rem;
+  color: #2c8f7b;
+}
+
+/* 🌤 Weather Widget Container */
+.weather-widget-container {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0 25px;
+}
+
+/* 🌤 Weather Widget Box */
+.weather-widget {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 250px;
+  max-width: 320px;
+  text-align: left;
+}
+
+/* 🌤 Weather Icon */
+.weather-widget img {
+  width: 60px;
+  height: 60px;
+}
+
+/* 🌤 Weather Text */
+.weather-widget h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #2c8f7b;
+}
+
+.weather-widget p {
+  margin: 2px 0;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+/* 🌤 Sticky Weather Widget */
+.sticky-weather-widget {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+  padding: 10px 18px;
+  border-radius: 10px;
+  margin: 15px auto;
+  width: 95%;
+  max-width: 1100px;
+  position: sticky;
+  /*top: 60px; /* ✅ stays visible after scrolling */
+  z-index: 5;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Weather widget image */
+.sticky-weather-widget img {
+  width: 55px;
+  height: 55px;
+}
+
+/* 🌍 Map Section under Attractions */
+.map-section {
+  background: #ffffff;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+}
+
+.map-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2c8f7b;
+  margin-bottom: 10px;
+}
+
+/* Attractions grid padding adjustment */
+.attractions-grid {
+  margin-bottom: 20px; /* ✅ adds space before map */
+}
+
+/* 🌤 Weather Widget Card */
+.weather-card {
+  background: linear-gradient(145deg, #f0faf9, #e6f7f5);
+  padding: 16px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
+  text-align: left;
+}
+
+/* 🌤 Weather Header (Icon + City Name) */
+.weather-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.weather-icon {
+  width: 60px;
+  height: 60px;
+}
+
+.weather-condition {
+  font-size: 1rem;
+  color: #2c8f7b;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* 🌤 Weather Details */
+.weather-details {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.5;
+}
+.weather-details p {
+  margin: 4px 0;
+}
+
+/* 📆 Forecast Section */
+.forecast-section {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #d1eee6;
+}
+
+.forecast-grid {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  justify-content: space-between;
+}
+
+.forecast-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  width: 30%;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.forecast-card img {
+  width: 40px;
+  height: 40px;
+}
+
+.forecast-desc {
+  font-size: 0.8rem;
+  text-transform: capitalize;
+  color: #555;
+}
+
+.itinerary-form label {
+  font-weight: 600;
+  margin-top: 10px;
+  display: block;
+}
+
+.itinerary-form input[type="date"] {
+  margin-bottom: 10px;
+}
+
+.day-select {
+  width: 100%;
+  margin: 8px 0;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+.builder-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.map-section {
+  background: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+
+/* Hide certain things when in VIEW mode */
+.view-mode .search-bar,
+.view-mode .builder-right {
+  display: none;
+}
+
+/* Make inputs look disabled in view mode */
+.view-mode input[readOnly],
+.view-mode textarea[readOnly] {
+  background: #f3f3f3;
+  cursor: not-allowed;
+}
+
+
+
+
+
+

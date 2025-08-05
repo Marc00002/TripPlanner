@@ -1,0 +1,280 @@
+body {
+  background: linear-gradient(to right, #f5f9f8, #eef7f5);
+}
+.attraction-details-container {
+  width: 80%; /* ✅ Take almost full width */
+  /* max-width: 1350px; */
+  margin: 40px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.attraction-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #2c8f7b;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.title-underline {
+  width: 70px;
+  height: 4px;
+  background: #2c8f7b;
+  margin: 8px auto 25px;
+  border-radius: 2px;
+}
+
+
+/* 🌟 Top section split layout */
+.top-section {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  gap: 40px;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+/* 🖼 Left side (images + description) */
+.left-side {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.main-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 🎨 Image gallery */
+.image-gallery {
+  display: flex;
+  gap: 10px;
+}
+.image-gallery img {
+  width: 32%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 🗺 Right side (map) */
+.right-side {
+  height: 100%;
+}
+.map-container {
+  width: 100%;              /* ✅ Stretches only inside the card */
+  max-width: 100%;          /* ✅ No overflow */
+  height: 100%;
+  min-height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 🌍 Links row under description */
+.links-row {
+  display: flex;
+  gap: 12px;
+}
+.attraction-link {
+  background: #2c8f7b;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+.attraction-link:hover {
+  background: #246f61;
+}
+.attraction-link.secondary {
+  background: #555;
+}
+.attraction-link.secondary:hover {
+  background: #333;
+}
+
+/* 🌟 Nearby attractions section */
+.nearby-section {
+  margin-top: 40px;
+}
+.nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 15px;
+}
+
+/* Nearby attraction cards */
+.nearby-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.nearby-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* 🖼 Image inside nearby card */
+.nearby-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+/* 🔖 Tags */
+.nearby-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.nearby-tag {
+  background: #eaf7f4;
+  color: #2c8f7b;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-weight: 500;
+  border: 1px solid #d1eee6;
+}
+
+/* Learn More button */
+.nearby-learn-btn {
+  background: #2c8f7b;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.nearby-learn-btn:hover {
+  background: #246f61;
+}
+
+/* 🗺 Ensure the map fills the right card completely */
+.right-side {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.map-container {
+  flex: 1;                  /* take up remaining space */
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.map-container .leaflet-container {
+  width: 100%;
+  height: 100%;
+}
+
+
+
+.top-section {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  gap: 40px;
+  margin-bottom: 30px;
+  width: 100%;
+  align-items: stretch;  /* 🔥 ensures map matches the left side height */
+}
+.right-side {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  align-self: stretch;   /* 🔥 makes it stretch to match the left-side height */
+}
+.map-container {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  display: flex;          /* 🔥 allow map to fill the container */
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+/* 🌟 Top section split layout */
+.top-section {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  gap: 40px;
+  margin-bottom: 30px;
+  width: 100%;
+  align-items: stretch;  /* 🔥 Ensures both columns stretch equally */
+}
+
+/* 🖼 Left side (images + description) */
+.left-side {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* 🗺 Right side (map container wrapper) */
+.right-side {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* 🗺 Map Container Fix */
+.map-container {
+  flex: 1; /* 🔥 takes all available space */
+  display: flex;
+  width: 95%;
+  height: 90%;
+  min-height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 🗺 Force Leaflet map to fill map-container */
+.map-container .leaflet-container {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.right-side {
+  padding: 10px 0;
+}
+
+.links-row {
+  display: flex;
+  justify-content: center; /* ✅ centers the links */
+  /* gap: 12px; */
+  /*margin-top: 10px;        /* optional: adds a bit of spacing */
+}
+.nearby-card.filler {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  pointer-events: none;
+}

@@ -1,0 +1,208 @@
+/* 🌄 HERO SECTION */
+.destinations-hero {
+  background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-overlay {
+  background: rgba(0, 0, 0, 0.45);
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  color: white;
+}
+
+.hero-overlay h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.hero-overlay p {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.hero-overlay .search-input {
+  padding: 10px;
+  width: 300px;
+  border-radius: 25px;
+  border: none;
+  text-align: center;
+}
+
+/* 🎛 FILTER BAR */
+.destinations-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 20px auto;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  border-radius: 50px;
+  width: fit-content;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.filter-btn {
+  padding: 8px 15px;
+  border: 1px solid #2c8f7b;
+  border-radius: 20px;
+  background: white;
+  color: #2c8f7b;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: #2c8f7b;
+  color: white;
+}
+
+.sort-dropdown {
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+/* 🏖 DESTINATION GRID */
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+/* ✨ DESTINATION CARD */
+.destination-card {
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  background: white;
+}
+
+.destination-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0px 8px 18px rgba(0,0,0,0.2);
+}
+
+/* 📷 IMAGE SECTION */
+.image-wrapper {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.destination-card:hover img {
+  transform: scale(1.1);
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.6));
+}
+
+.image-title {
+  position: absolute;
+  bottom: 10px;
+  left: 15px;
+  font-size: 1.4rem;
+  color: white;
+  font-weight: bold;
+}
+
+/* 📑 INFO SECTION */
+.card-info {
+  padding: 10px 15px;
+  text-align: left;
+}
+
+.card-info p {
+  font-size: 14px;
+  color: #555;
+}
+
+.card-meta {
+  font-size: 13px;
+  color: #666;
+}
+/* 🌟 Hero City Name Section */
+.destination-header {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.destination-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #2c8f7b;
+  text-transform: capitalize;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+/* ✅ Elegant underline under city name */
+.destination-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #1a3c34, #2c8f7b);
+  border-radius: 2px;
+}
+
+.destination-meta {
+  font-size: 1rem;
+  color: #555;
+  margin-top: 8px;
+}
+
+/* 🏛 Attractions Section Header */
+.attractions-header {
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 25px;
+}
+
+.attractions-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.attractions-subtitle {
+  font-size: 1rem;
+  color: #666;
+  margin-top: 5px;
+  font-style: italic;
+}

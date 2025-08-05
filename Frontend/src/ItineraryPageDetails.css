@@ -1,0 +1,99 @@
+.itinerary-details-page {
+  display: flex;
+  background: linear-gradient(135deg, #f4fbf9, #ffffff);
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 📦 Main container */
+.details-container {
+  flex: 1;
+  padding: 30px;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* 🏷 Header */
+.details-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.details-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2c8f7b;
+}
+
+.details-header .date-range {
+  font-size: 1rem;
+  color: #555;
+  margin-top: 5px;
+}
+
+.back-btn {
+  margin-top: 15px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  border: none;
+  background: #2c8f7b;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+.back-btn:hover {
+  background: #257764;
+}
+
+/* 📆 Day Cards */
+.day-card {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.day-card h2 {
+  font-size: 1.3rem;
+  color: #2c8f7b;
+  margin-bottom: 10px;
+}
+
+/* 🏞 Stops */
+.stops-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.stop-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.stop-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.stop-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 4px;
+}
+
+.no-stops {
+  font-size: 0.9rem;
+  color: #777;
+}
