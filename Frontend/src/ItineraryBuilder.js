@@ -184,7 +184,7 @@ export default function ItineraryBuilder({ mode: initialMode }) {
 
       setForecast(filteredForecast);
     } catch (err) {
-      console.error("❌ Error fetching weather", err);
+      console.error(" Error fetching weather", err);
     }
   };
 

@@ -10,7 +10,7 @@ export const createItinerary = async (req, res) => {
 
     // Validate required fields
     if (!title || !startDate || !endDate || !days) {
-      return res.status(400).json({ message: "⚠️ Missing required fields" });
+      return res.status(400).json({ message: "Missing required fields" });
     }
 
     // Create and save itinerary
@@ -80,12 +80,12 @@ export const updateItinerary = async (req, res) => {
     const itinerary = await Itinerary.findById(req.params.id);
 
     if (!itinerary) {
-      return res.status(404).json({ message: "⚠️ Itinerary not found" });
+      return res.status(404).json({ message: "Itinerary not found" });
     }
 
     // Check ownership
     if (itinerary.user.toString() !== req.user.id) {
-      return res.status(401).json({ message: "🚫 Not authorized" });
+      return res.status(401).json({ message: " Not authorized" });
     }
 
     // Update itinerary with new data

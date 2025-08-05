@@ -55,7 +55,7 @@ export default function ItineraryDetailsPage() {
           </button>
         </div>
 
-        {/* 📆 Days & Stops */}
+        {/* Days & Stops */}
         <div className="days-list">
           {itinerary.days.map((day) => (
             <div key={day._id} className="day-card">

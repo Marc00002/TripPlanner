@@ -11,7 +11,7 @@ const app = express();
 
 //Middleware
 app.use(cors({
-  origin: "http://localhost:3000", // React frontend URL
+  origin: process.env.CLIENT_URL, // React frontend URL
   credentials: true               // Allow cookies
 }));
 app.use(express.json());

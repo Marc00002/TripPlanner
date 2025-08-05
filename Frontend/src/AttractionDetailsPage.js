@@ -8,7 +8,7 @@ import L from "leaflet";
 import "./AttractionDetailsPage.css";
 import Sidebar from "./SideBar";
 
-// ✅ Custom map marker icon
+// Custom map marker icon
 const markerIcon = new L.Icon({
   iconUrl: "https://cdn-icons-png.flaticon.com/512/684/684908.png",
   iconSize: [35, 35]
@@ -30,13 +30,13 @@ export default function AttractionDetailsPage() {
   useEffect(() => {
     async function fetchAttractionDetails() {
       try {
-        // ✅ Fetch main attraction details
+        //  Fetch main attraction details
         const res = await axios.get(
           `https://api.opentripmap.com/0.1/en/places/xid/${xid}?apikey=${API_KEY}`
         );
         setDetails(res.data);
 
-        // ✅ Fetch nearby attractions (20km radius now)
+        //  Fetch nearby attractions (20km radius now)
         if (res.data.point) {
           const nearbyRes = await axios.get(
             `https://api.opentripmap.com/0.1/en/places/radius`,
@@ -51,7 +51,7 @@ export default function AttractionDetailsPage() {
             }
           );
 
-          // ✅ Get details for each nearby attraction
+          //Get details for each nearby attraction
           const detailedNearby = await Promise.all(
             nearbyRes.data.features.map(async (place) => {
               try {
@@ -59,7 +59,7 @@ export default function AttractionDetailsPage() {
                   `https://api.opentripmap.com/0.1/en/places/xid/${place.properties.xid}?apikey=${API_KEY}`
                 );
 
-                // ✅ Only include attractions WITH images
+                //Only include attractions WITH images
                 if (!detailRes.data.preview?.source) return null;
 
                 return {
@@ -74,7 +74,7 @@ export default function AttractionDetailsPage() {
             })
           );
 
-          // ✅ Filter out:
+          // Filter out:
           // 1) No image
           // 2) The same attraction we are currently on
           const filteredNearby = detailedNearby.filter(
@@ -84,7 +84,7 @@ export default function AttractionDetailsPage() {
           setNearby(filteredNearby);
         }
       } catch (err) {
-        console.error("❌ Error fetching attraction details:", err);
+        console.error(" Error fetching attraction details:", err);
       } finally {
         setLoading(false);
       }
@@ -103,14 +103,14 @@ export default function AttractionDetailsPage() {
   }
 
   if (!details) {
-    return <p style={{ textAlign: "center" }}>❌ No details found.</p>;
+    return <p style={{ textAlign: "center" }}> No details found.</p>;
   }
 
   return (
     <div className="details2-container">
       <Sidebar />
       <div className="back-btn-container">
-      {/* 🔙 Back Button */}
+      {/*  Back Button */}
 <button
   className="back-destination-attraction-btn"
   onClick={() => {
@@ -126,13 +126,13 @@ export default function AttractionDetailsPage() {
 
       </div>
 
-      {/* 🏛 Title */}
+      {/* Title */}
       <h1 className="attraction-title">{details.name || "Unnamed Attraction"}</h1>
       <div className="title-underline"></div>
 
-      {/* 🔄 Two-Column Layout */}
+      {/* Two-Column Layout */}
       <div className="top-section">
-        {/* 🖼 Left Side: Images + Description */}
+        {/*Left Side: Images + Description */}
         <div className="left-side">
           {details.images && details.images.length > 0 ? (
             <div className="image-gallery">
@@ -150,7 +150,7 @@ export default function AttractionDetailsPage() {
             {details.wikipedia_extracts?.text || "No description available."}
           </p>
 
-          {/* 🌍 External Links */}
+          {/*External Links */}
           <div className="links-row">
             {/* {details.otm && (
               <a
@@ -159,7 +159,7 @@ export default function AttractionDetailsPage() {
                 rel="noopener noreferrer"
                 className="attraction-link"
               >
-                🌍 View on OpenTripMap
+               View on OpenTripMap
               </a>
             )} */}
             {details.wikipedia && (
@@ -197,7 +197,7 @@ export default function AttractionDetailsPage() {
         </div>
       </div>
 
-      {/* 📍 Nearby Attractions Grid */}
+      {/* Nearby Attractions Grid */}
       {nearby.length > 0 && (
         <div className="nearby-section">
           <h2>📍 Nearby Attractions</h2>
@@ -213,7 +213,7 @@ export default function AttractionDetailsPage() {
                 />
                 <h3 className="nearby-card-title">{place.name}</h3>
 
-                {/* 🔖 Tags */}
+                {/* Tags */}
                 <div className="nearby-tags">
                   {place.kinds
                     ?.split(",")
@@ -234,7 +234,7 @@ export default function AttractionDetailsPage() {
               </div>
             ))}
 
-            {/* ➕ Add fillers so the grid always looks like 5 cards */}
+            {/* Add fillers so the grid always looks like 5 cards */}
             {Array.from({ length: (5 - (nearby.length % 5 || 5)) % 5 }).map((_, i) => (
               <div key={`filler-${i}`} className="nearby-card filler"></div>
             ))}

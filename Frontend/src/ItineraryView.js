@@ -32,7 +32,7 @@ export default function ItineraryView() {
       <Sidebar />
 
       <div className="itinerary-view-container">
-        {/* ✅ HEADER */}
+        {/* HEADER */}
 <div className="view-header">
   <h1>🌍 {itinerary.title}</h1>
   <p className="trip-dates">
@@ -40,7 +40,7 @@ export default function ItineraryView() {
     {new Date(itinerary.endDate).toLocaleDateString()}
   </p>
 
-  {/* ✅ BUTTON ROW */}
+  {/* BUTTON ROW */}
   <div className="button-row">
     <button className="edit-btn" onClick={() => navigate(`/itineraries/${id}/edit`)}>
       ✏ Edit
@@ -53,7 +53,7 @@ export default function ItineraryView() {
 
 
 
-        {/* ✅ DAYS LIST */}
+        {/* DAYS LIST */}
         {itinerary.days.map((day, index) => (
           <div className="day-card" key={index}>
             <h2 className="day-title">
